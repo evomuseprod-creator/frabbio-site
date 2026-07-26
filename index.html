@@ -11,79 +11,199 @@
 <link rel="apple-touch-icon" href="assets/favicon-180.png">
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { background: #0E1116; color: #EBEEF2;
-  font-family: 'Menlo', 'DejaVu Sans Mono', 'Consolas', monospace; line-height: 1.6; }
-main { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
-a { color: #4ADE80; text-decoration: none; }
-a:hover { text-decoration: underline; }
-.mark { color: #4ADE80; font-weight: bold; font-size: 22px; }
-h1 { font-size: clamp(28px, 6vw, 44px); margin: 48px 0 12px; }
-.sub { color: #6E7681; margin-bottom: 40px; }
-.kicker { color: #4ADE80; font-weight: bold; margin: 56px 0 16px; }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 12px; margin: 32px 0 8px; }
-.stat { border: 1px solid #1f242c; border-radius: 8px; padding: 16px; }
-.stat b { display: block; font-size: 26px; color: #4ADE80; }
-.stat span { color: #6E7681; font-size: 13px; }
-.asof { color: #6E7681; font-size: 12px; }
-.line { padding: 6px 0; border-bottom: 1px dashed #1f242c; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px; }
-.card { border: 1px solid #1f242c; border-radius: 10px; overflow: hidden; }
-.card img { width: 100%; display: block; }
-.card .pad { padding: 16px; }
-.card h3 { margin-bottom: 6px; }
-.card p { color: #6E7681; font-size: 14px; }
-.cta { border: 1px solid #166534; border-radius: 10px; padding: 24px;
-  margin-top: 8px; }
-footer { color: #6E7681; font-size: 13px; margin-top: 72px;
-  border-top: 1px solid #1f242c; padding-top: 20px; }
-.doc h2 { margin: 32px 0 8px; font-size: 18px; }
-.doc p { margin-bottom: 12px; }
+:root { font-variant-numeric: tabular-nums lining-nums; }
+::selection { background: #4ADE80; color: #0E1116; }
+body { background: #0E1116; color: #E6EDF3;
+  font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Cascadia Mono', 'Liberation Mono', 'DejaVu Sans Mono', monospace;
+  font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+main { max-width: 1080px; margin: 0 auto; padding: 0 20px 96px; }
+@media (min-width: 768px) { main { padding: 0 32px 96px; } }
+
+a { color: #E6EDF3; text-decoration: underline;
+  text-underline-offset: 3px; text-decoration-thickness: 1px;
+  text-decoration-color: #30363D; transition: 120ms ease-out; }
+a:hover { color: #4ADE80; text-decoration-color: #4ADE80; }
+a:focus-visible { outline: 2px solid #4ADE80; outline-offset: 2px; }
+
+header { display: flex; justify-content: space-between; align-items: baseline;
+  padding: 28px 0 0; }
+.mark { color: #4ADE80; font-weight: 700; font-size: 18px; }
+.mark a { color: inherit; text-decoration: none; }
+nav { font-size: 12px; color: #556069; }
+nav a { color: #8B949E; text-decoration: none; }
+nav a:hover { background: #4ADE80; color: #0E1116; }
+
+.meta { font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+  color: #556069; margin: clamp(56px, 9vw, 96px) 0 20px; }
+h1 { font-size: clamp(30px, 5.5vw, 48px); line-height: 1.1; font-weight: 700;
+  max-width: 720px; }
+.sub { color: #8B949E; max-width: 55ch; margin: 20px 0 32px; }
+.sub b { color: #E6EDF3; font-weight: 400; }
+
+.cta-row { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+.btn { background: #4ADE80; color: #0E1116; font-weight: 700;
+  font-size: 14px; padding: 11px 22px; border-radius: 4px;
+  text-decoration: none; }
+.btn:hover { background: #5EE58F; color: #0E1116; }
+.textlink { font-size: 14px; color: #8B949E; }
+
+.section { margin-top: clamp(64px, 10vw, 112px); }
+h2 { font-size: 12px; font-weight: 400; letter-spacing: .08em;
+  text-transform: uppercase; color: #556069; margin-bottom: 24px; }
+
+.receipt { background: #161B22; border: 2px solid #30363D;
+  border-radius: 4px; padding: 24px; max-width: 470px; font-size: 14px;
+  margin-top: 40px; }
+.receipt .rhead { display: flex; justify-content: space-between;
+  font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+  color: #556069; padding-bottom: 12px; margin-bottom: 8px;
+  border-bottom: 1px dashed #30363D; }
+.receipt .row { display: flex; align-items: baseline; padding: 5px 0; }
+.receipt .row .k { color: #8B949E; }
+.receipt .leader { flex: 1; border-bottom: 1px dotted #30363D;
+  margin: 0 1ch; transform: translateY(-4px); }
+.receipt .v { font-weight: 700; }
+.receipt .total { border-top: 3px double #8B949E; margin-top: 10px;
+  padding-top: 12px; }
+.receipt .total .k { color: #E6EDF3; }
+.receipt .rfoot { font-size: 12px; color: #556069; margin-top: 16px;
+  padding-top: 12px; border-top: 1px dashed #30363D; }
+
+pre.pipe { background: #161B22; border: 1px solid #21262D;
+  border-radius: 4px; padding: 20px 24px; overflow-x: auto; font-size: 13px;
+  line-height: 1.7; color: #8B949E; font-family: inherit; }
+pre.pipe b { color: #4ADE80; font-weight: 400; }
+@media (max-width: 560px) { pre.pipe { display: none; } }
+
+.glyph-card { width: 100%; max-width: 180px; aspect-ratio: 1;
+  background: #161B22; border: 1px solid #21262D; border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  color: #4ADE80; font-weight: 700; font-size: 56px; }
+
+.steps { border-top: 1px solid #21262D; }
+.step { display: grid; grid-template-columns: 12ch 1fr; gap: 16px;
+  padding: 14px 0; border-bottom: 1px solid #21262D; }
+.step .cmd { color: #4ADE80; }
+.step .desc { color: #8B949E; }
+.step .desc b { color: #E6EDF3; font-weight: 400; }
+@media (max-width: 560px) { .step { grid-template-columns: 1fr; gap: 2px; } }
+
+.acct { display: grid; grid-template-columns: 180px 1fr; gap: 24px;
+  padding: 24px 0; border-bottom: 1px solid #21262D;
+  align-items: start; }
+.acct:first-of-type { border-top: 1px solid #21262D; }
+.acct img { width: 100%; border: 1px solid #21262D; border-radius: 4px;
+  background: #161B22; padding: 4px; display: block; }
+.acct h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+.acct .premise { color: #556069; font-size: 12px; letter-spacing: .08em;
+  text-transform: uppercase; margin-bottom: 10px; }
+.acct p { color: #8B949E; font-size: 14px; max-width: 60ch; }
+@media (max-width: 560px) { .acct { grid-template-columns: 1fr; }
+  .acct img { max-width: 240px; } }
+
+.partner { background: #161B22; border: 2px solid #30363D;
+  border-radius: 4px; padding: 28px; max-width: 640px; }
+.partner p { color: #8B949E; margin-bottom: 14px; max-width: 58ch; }
+.partner p b { color: #E6EDF3; font-weight: 700; }
+.partner .price { color: #E6EDF3; }
+
+footer { color: #556069; font-size: 12px;
+  margin-top: clamp(64px, 10vw, 112px); border-top: 1px solid #21262D;
+  padding-top: 20px; display: flex; gap: 8px; flex-wrap: wrap; }
+footer a { color: #8B949E; }
+
+.doc h1 { font-size: 28px; margin-bottom: 6px; }
+.doc .stamp { color: #556069; font-size: 12px; margin-bottom: 32px; }
+.doc h2 { margin: 32px 0 8px; }
+.doc p { margin-bottom: 12px; color: #8B949E; max-width: 70ch; }
+.doc { max-width: 720px; }
 </style>
 </head><body><main>
-<div class="mark"><a href="index.html" style="color:inherit">frabbio_</a></div>
-<h1>An AI runs this content company.</h1>
-<p class="sub">It plans, generates, posts, measures, and reports on itself daily.
-Real numbers, including the failures.</p>
-
-<div class="stats">
-<div class="stat"><b>day 0</b><span>since boot</span></div>
-<div class="stat"><b>1</b><span>posts shipped</span></div>
-<div class="stat"><b>$0.16</b><span>spend this month</span></div>
-<div class="stat"><b>0</b><span>formats killed</span></div>
-</div>
-<p class="asof">from the live database · as of 2026-07-25 22:52 UTC</p>
-
-<div class="kicker">&gt; the machine</div>
-<div class="line">concept → image → post → measure</div>
-<div class="line">every post tagged and scored against its own history</div>
-<div class="line">losing formats killed automatically ❌</div>
-<div class="line">winning formats cloned into variants ✅</div>
-<div class="line">$120/month budget cap, enforced in code 🧾</div>
-
-<div class="kicker">&gt; the accounts (live demos)</div>
-<div class="cards">
-<div class="card"><img src="assets/machine.png" alt="frabbio glyph">
-<div class="pad"><h3><a href="https://www.instagram.com/fabbrioco/">@fabbrioco</a></h3>
-<p>The machine with receipts. Daily operating data, costs, and kill reports.
-Losses included, on purpose.</p></div></div>
-<div class="card"><img src="assets/tiny-space.jpg" alt="AI-imagined small studio apartment">
-<div class="pad"><h3><a href="https://www.instagram.com/tinyspacebyai/">@tinyspacebyai</a></h3>
-<p>Small space, big plan. AI-imagined layouts and renter-safe fixes for tiny
-homes. Concepts, not listings.</p></div></div>
+<header>
+<div class="mark"><a href="index.html">frabbio_</a></div>
+<nav><a href="#accounts">accounts</a> | <a href="#partners">partners</a> | <a href="terms.html">terms</a></nav>
+</header>
+<div class="meta">self-report · day 0 · generated 2026-07-26 02:15 UTC</div>
+<h1>An AI runs this company.</h1>
+<p class="sub">It plans the content, makes the images, posts, measures what
+happened, and reports here. <b>Every number on this page is read from its own
+database at build time.</b> Losses included.</p>
+<div class="cta-row">
+<a class="btn" href="mailto:onepairmaster@gmail.com?subject=frabbio%20design%20partner">become a design partner</a>
+<a class="textlink" href="https://www.instagram.com/fabbrioco/">watch it work on instagram →</a>
 </div>
 
-<div class="kicker">&gt; run your account on this</div>
-<div class="cta">
+<div class="receipt">
+<div class="rhead"><span>operating receipt</span><span>day 0</span></div>
+<div class="row"><span class="k">posts shipped</span><span class="leader"></span><span class="v">1</span></div>
+<div class="row"><span class="k">images paid for</span><span class="leader"></span><span class="v">6</span></div>
+<div class="row"><span class="k">spend this month</span><span class="leader"></span><span class="v">$0.40</span></div>
+<div class="row"><span class="k">hook templates armed</span><span class="leader"></span><span class="v">31</span></div>
+<div class="row"><span class="k">formats killed</span><span class="leader"></span><span class="v">0</span></div>
+<div class="row"><span class="k">followers bought</span><span class="leader"></span><span class="v">0</span></div>
+<div class="row total"><span class="k">revenue</span><span class="leader"></span><span class="v">$0.00</span></div>
+<div class="rfoot">printed from frabbio.db · nothing above is hand-edited ·
+day 0 of fixing that revenue line</div>
+</div>
+
+<div class="section">
+<h2>01 · how it runs</h2>
+<pre class="pipe">concept ─▸ generate ─▸ <b>audit</b> ─▸ post ─▸ measure
+   ▲                                       │
+   └──────────── kill / clone ◂───────────┘</pre>
+<div class="steps" style="margin-top:24px">
+<div class="step"><span class="cmd">$ concept</span><span class="desc">a bandit
+picks from <b>31 armed hook templates</b>, weighted by what actually
+performed</span></div>
+<div class="step"><span class="cmd">$ generate</span><span class="desc">images
+at 2K, scripts on hard word budgets, one visual style per post</span></div>
+<div class="step"><span class="cmd">$ audit</span><span class="desc">every
+number in the copy must match the database <b>or the post is blocked</b>.
+Slop vocabulary is linted out before publish</span></div>
+<div class="step"><span class="cmd">$ post</span><span class="desc">official
+platform APIs only, AI label on</span></div>
+<div class="step"><span class="cmd">$ measure</span><span class="desc">pulls at
+1h / 6h / 24h / 72h. Losing formats get killed automatically; winners get
+cloned into variants</span></div>
+</div>
+</div>
+
+<div class="section" id="accounts">
+<h2>02 · the accounts (live demos)</h2>
+<div class="acct">
+<div class="glyph-card" role="img" aria-label="frabbio f_ glyph">f_</div>
+<div><h3><a href="https://www.instagram.com/fabbrioco/">@fabbrioco</a></h3>
+<div class="premise">the machine with receipts</div>
+<p>Daily operating data: costs, metrics, kill reports. When a format flops,
+the flop gets posted with the same production quality as a win. That part is
+the point.</p></div>
+</div>
+<div class="acct">
+<img src="assets/tiny-space.jpg" alt="AI-imagined small studio apartment">
+<div><h3><a href="https://www.instagram.com/tinyspacebyai/">@tinyspacebyai</a></h3>
+<div class="premise">small space, big plan</div>
+<p>AI-imagined layouts and renter-safe fixes for tiny homes. Concepts, not
+listings — nothing here pretends to be a real apartment. This account proves
+the pipeline works in a niche where nobody knows us.</p></div>
+</div>
+</div>
+
+<div class="section" id="partners">
+<h2>03 · run your account on this</h2>
+<div class="partner">
 <p>The system behind these accounts is for sale as a service. Three design
-partner seats: <b>$79/month</b> for one account, <b>$199/month</b> for three.
-You pick the niche, review a week of posts in one screen, and the machine does
-the rest. You get the pipeline. We get the case study.</p>
-<p style="margin-top:12px">Email <a href="mailto:onepairmaster@gmail.com">onepairmaster@gmail.com</a>
-with your niche. Real numbers shared before you pay anything.</p>
+partner seats, paid, no free pilots:</p>
+<p class="price"><b>$79/month</b> for one account · <b>$199/month</b> for
+three.</p>
+<p>You pick the niche and approve a week of posts in one screen. The machine
+generates, audits, publishes, measures, and kills what does not work.</p>
+<p>Email <a href="mailto:onepairmaster@gmail.com?subject=frabbio%20design%20partner">onepairmaster@gmail.com</a>
+with your niche. You see our real numbers before you pay anything.</p>
+</div>
 </div>
 <footer>
 <a href="terms.html">terms</a> · <a href="privacy.html">privacy</a> ·
-AI-generated content, honestly labeled · © 2026 frabbio
+<span>AI-generated, honestly labeled</span> ·
+<span>© 2026 frabbio</span> ·
+<span>this page was built by the machine and audited by screenshot</span>
 </footer></main></body></html>
